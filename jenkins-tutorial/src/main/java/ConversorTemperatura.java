@@ -19,7 +19,7 @@ public class ConversorTemperatura {
 
     // Método 1: Converte o valor atual (considerado Fahrenheit) para Celsius
     public double converterFparaC() {
-        return (this.temperatura + 32.0) * 5.0 / 9.0;
+        return (this.temperatura - 32.0) * 5.0 / 9.0;
     }
 
     // Método 2: Converte o valor atual (considerado Celsius) para Fahrenheit
