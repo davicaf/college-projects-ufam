@@ -19,7 +19,7 @@ public class ConversorTemperaturaTest {
     @Test
     public void testCelsiusParaFahrenheit() {
         // Usando um construtor com 0 Celsius
-        ConversorTemperatura conversor = new ConversorTemperatura(0.0);
+        ConversorTemperatura conversor = new ConversorTemperatura(0.0)
         
         // Testando o SET
         conversor.setTemperatura(0.0);
