@@ -14,12 +14,12 @@ public class ConversorTemperatura {
 
     // Setter: Maneira segura e controlada de ALTERAR o valor da temperatura
     public void setTemperatura(double temperatura) {
-        this.temperatura = temperatura
+        this.temperatura = temperatura;
     }
 
     // Método 1: Converte o valor atual (considerado Fahrenheit) para Celsius
     public double converterFparaC() {
-        return (this.temperatura - 32.0) * 5.0 / 9.0;
+        return (this.temperatura + 32.0) * 5.0 / 9.0;
     }
 
     // Método 2: Converte o valor atual (considerado Celsius) para Fahrenheit
