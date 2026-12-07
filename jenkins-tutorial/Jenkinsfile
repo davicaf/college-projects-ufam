@@ -13,7 +13,10 @@ pipeline {
 
         stage('Build in Docker Container') {
             steps {
-                sh 'docker compose -f jenkins-tutorial/docker/docker-compose.build.yml up --abort-on-container-exit --exit-code-from build-java'
+                sh '''
+                    chmod -R a+rX .
+                    docker compose -f jenkins-tutorial/docker/docker-compose.build.yml up --abort-on-container-exit --exit-code-from build-java
+                '''
             }
         }
 
