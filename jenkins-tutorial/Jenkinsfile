@@ -1,0 +1,35 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Checkout & Prepare Volume') {
+            steps {
+                checkout scm
+                sh '''
+                    docker volume inspect ci_build_artifacts >/dev/null 2>&1 || docker volume create ci_build_artifacts
+                '''
+            }
+        }
+
+        stage('Build in Docker Container') {
+            steps {
+                sh 'docker compose -f jenkins-tutorial/docker/docker-compose.build.yml up --abort-on-container-exit --exit-code-from build-java'
+            }
+        }
+
+        stage('Test in Isolated Docker Container') {
+            steps {
+                sh 'docker compose -f jenkins-tutorial/docker/docker-compose.test.yml up --abort-on-container-exit --exit-code-from test-java'
+            }
+        }
+    }
+
+    post {
+        always {
+            sh '''
+                docker compose -f jenkins-tutorial/docker/docker-compose.build.yml down --remove-orphans || true
+                docker compose -f jenkins-tutorial/docker/docker-compose.test.yml down --remove-orphans || true
+            '''
+        }
+    }
+}

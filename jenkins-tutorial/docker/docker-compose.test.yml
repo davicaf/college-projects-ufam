@@ -1,0 +1,19 @@
+services:
+  test-java:
+    image: maven:3.9-eclipse-temurin-21
+    container_name: ci-step-test
+    working_dir: /out/artifact/jenkins-tutorial
+    volumes:
+      - ci_build_artifacts:/out:ro
+    command: >
+      sh -ec "
+      rm -rf /tmp/test-run &&
+      mkdir -p /tmp/test-run &&
+      cp -a /out/artifact/jenkins-tutorial/. /tmp/test-run/ &&
+      cd /tmp/test-run &&
+      mvn -B -o -Dmaven.repo.local=/out/.m2 surefire:test
+      "
+
+volumes:
+  ci_build_artifacts:
+    external: true

@@ -1,0 +1,25 @@
+services:
+  build-java:
+    image: maven:3.9-eclipse-temurin-21
+    container_name: ci-step-build
+    working_dir: /workspace/jenkins-tutorial
+    volumes:
+      - ../..:/workspace:ro
+      - ci_build_artifacts:/out
+    command: >
+      sh -ec "
+      rm -rf /tmp/build &&
+      mkdir -p /tmp/build &&
+      cp -a /workspace/jenkins-tutorial/pom.xml /workspace/jenkins-tutorial/src /tmp/build/ &&
+      cd /tmp/build &&
+      mvn -B -Dmaven.repo.local=/out/.m2 clean test-compile &&
+      mvn -B -Dmaven.repo.local=/out/.m2 dependency:resolve-plugins surefire:test -Dtest=__NoTests__ -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false &&
+      rm -rf /tmp/build/target/surefire-reports /tmp/build/target/surefire &&
+      rm -rf /out/artifact/jenkins-tutorial &&
+      mkdir -p /out/artifact/jenkins-tutorial &&
+      cp -a /tmp/build/pom.xml /tmp/build/src /tmp/build/target /out/artifact/jenkins-tutorial/
+      "
+
+volumes:
+  ci_build_artifacts:
+    external: true
