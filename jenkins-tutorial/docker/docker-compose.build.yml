@@ -4,20 +4,23 @@ services:
     container_name: ci-step-build
     working_dir: /workspace/jenkins-tutorial
     volumes:
-      - ../..:/workspace:ro
+      - ../..:/workspace:ro,z
       - ci_build_artifacts:/out
     command: >
       sh -ec "
       rm -rf /tmp/build &&
       mkdir -p /tmp/build &&
-      cp -a /workspace/jenkins-tutorial/pom.xml /workspace/jenkins-tutorial/src /tmp/build/ &&
+      cp pom.xml /tmp/build/ &&
+      cp -r src /tmp/build/ &&
       cd /tmp/build &&
       mvn -B -Dmaven.repo.local=/out/.m2 clean test-compile &&
       mvn -B -Dmaven.repo.local=/out/.m2 dependency:resolve-plugins surefire:test -Dtest=__NoTests__ -Dsurefire.failIfNoSpecifiedTests=false -DfailIfNoTests=false &&
       rm -rf /tmp/build/target/surefire-reports /tmp/build/target/surefire &&
-      rm -rf /out/artifact/jenkins-tutorial &&
+      rm -rf /out/artifact/* &&
       mkdir -p /out/artifact/jenkins-tutorial &&
-      cp -a /tmp/build/pom.xml /tmp/build/src /tmp/build/target /out/artifact/jenkins-tutorial/
+      cp pom.xml /out/artifact/jenkins-tutorial/ &&
+      cp -r src /out/artifact/jenkins-tutorial/ &&
+      cp -r target /out/artifact/jenkins-tutorial/
       "
 
 volumes:
